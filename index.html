@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jules 语音电话</title>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--panel:#111621;--line:#2a3242;--hot:#ff7436;--green:#27c58a;--muted:#9099aa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#242d40 0,#0d1119 38%,var(--bg) 100%);color:#f7f8fb;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;display:grid;place-items:center;padding:18px}
+.phone{position:relative;width:min(100%,520px);min-height:min(790px,calc(100vh - 36px));overflow:hidden;background:rgba(13,17,26,.95);border:1px solid var(--line);border-radius:34px;box-shadow:0 34px 110px #000b;display:flex;flex-direction:column}.glow{position:absolute;width:260px;height:260px;border-radius:50%;background:#eb683425;filter:blur(70px);top:80px;left:50%;transform:translateX(-50%);pointer-events:none}
+.top{position:relative;padding:20px 22px 8px;display:flex;justify-content:space-between;color:#8f98a9;font-size:12px}.secure{color:#72dbb7}
+.hero{position:relative;text-align:center;padding:12px 20px 18px}.avatar{width:112px;height:112px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:800;color:#fff;background:linear-gradient(145deg,#ff9b58,#df4a24);box-shadow:0 0 0 9px #eb683419,0 20px 60px #eb68344d}.hero h1{font-size:30px;margin:18px 0 4px}.model{font-size:12px;color:#929bad;margin-bottom:7px}.state{font-size:14px;color:var(--muted);min-height:21px}.state.live{color:#78dfbb}
+.waves{height:62px;margin:0 38px;display:flex;align-items:center;justify-content:center;gap:4px}.waves i{display:block;width:4px;height:9px;border-radius:99px;background:#465066;transition:height .08s,background .15s}.waves.listening i{background:linear-gradient(#48d7aa,var(--hot))}
+.talk{flex:1;min-height:150px;max-height:260px;overflow:auto;margin:0 18px;padding:8px 2px}.line{margin:0 0 10px;padding:10px 13px;border-radius:15px;font-size:14px;line-height:1.5}.mine{margin-left:17%;background:#25517e}.theirs{margin-right:12%;background:#202633;border:1px solid #323b4d}.who{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.62;margin-bottom:3px}
+.typebar{display:flex;gap:8px;margin:2px 20px 0}.typebar input{flex:1;min-width:0;border:1px solid #30394a;background:#0b0f16;color:#eef1f6;border-radius:13px;padding:11px 13px;font-size:14px;outline:none}.typebar input:focus{border-color:#59657b}.typebar button{border:0;border-radius:13px;padding:0 15px;background:#30394a;color:#fff;font-weight:700}
+.controls{padding:18px 22px calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:22px}.round{width:58px;height:58px;border:0;border-radius:50%;font-size:23px;color:white;background:#252c39;cursor:pointer}.round:disabled{opacity:.32;cursor:not-allowed}.call{width:78px;height:78px;background:var(--green);font-size:31px;box-shadow:0 12px 34px #27c58a44}.call.end{background:#e5484d;transform:rotate(135deg)}
+.privacy{text-align:center;color:#70798a;font-size:11px;line-height:1.45;padding:0 22px 16px}
+@media(max-width:540px){body{padding:0}.phone{width:100%;min-height:100vh;border:0;border-radius:0}.talk{max-height:235px}}
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="glow"></div>
+  <div class="top"><span>JULES PRIVATE LINE</span><span class="secure">● 仅限本机</span></div>
+  <section class="hero"><div class="avatar">J</div><h1>Jules</h1><div class="model">gpt-5.6-sol · high</div><div class="state" id="state">等待接通</div></section>
+  <div class="waves" id="waves" aria-hidden="true"></div>
+  <section class="talk" id="talk" aria-live="polite"></section>
+  <form class="typebar" id="typeForm"><input id="typeInput" maxlength="1000" placeholder="也可以打字…" autocomplete="off"><button>发送</button></form>
+  <div class="controls"><button class="round" id="mute" disabled title="静音">🎙</button><button class="round call" id="call" title="打给 Jules">☎</button><button class="round" id="speaker" disabled title="扬声器">🔊</button></div>
+  <div class="privacy">点击绿色电话后只开启麦克风。说完停顿约 1 秒自动发送；Jules 说话时可直接插话打断。</div>
+</main>
+<script>
+const stateEl=document.getElementById('state'),callBtn=document.getElementById('call'),muteBtn=document.getElementById('mute'),speakerBtn=document.getElementById('speaker'),waves=document.getElementById('waves'),talk=document.getElementById('talk'),typeForm=document.getElementById('typeForm'),typeInput=document.getElementById('typeInput');
+for(let i=0;i<27;i++){const bar=document.createElement('i');waves.appendChild(bar)}
+let active=false,muted=false,speakerOn=true,busy=false,stream=null,ctx=null,analyser=null,recorder=null,chunks=[],heardSpeech=false,silenceTimer=null,raf=0,startedAt=0,replyAudio=null,replyUrl='',discardCapture=false,recordedType='audio/webm';
+let callId=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+function setState(text,live=false){stateEl.textContent=text;stateEl.classList.toggle('live',live)}
+function addLine(who,text){const d=document.createElement('div');d.className='line '+(who==='老板'?'mine':'theirs');const h=document.createElement('div');h.className='who';h.textContent=who;const b=document.createElement('div');b.textContent=text;d.append(h,b);talk.appendChild(d);talk.scrollTop=talk.scrollHeight}
+function stopReply(){if(replyAudio){replyAudio.pause();replyAudio.src='';replyAudio=null}if(replyUrl){URL.revokeObjectURL(replyUrl);replyUrl=''}}
+async function startCall(){
+  if(active){endCall();return}
+  setState('正在请求麦克风权限…');
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}catch(e){setState('麦克风权限未开启，请在地址栏允许');return}
+  active=true;callBtn.classList.add('end');callBtn.title='挂断';muteBtn.disabled=false;speakerBtn.disabled=false;setState('已接通 · Jules 正在听',true);
+  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();const source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=512;source.connect(analyser);beginCapture();
+}
+function beginCapture(){
+  if(!active||muted||busy||!stream||recorder)return;const tracks=stream.getAudioTracks();if(!tracks.length||!tracks[0].enabled)return;
+  chunks=[];heardSpeech=false;discardCapture=false;startedAt=Date.now();const opts=MediaRecorder.isTypeSupported('audio/webm')?{mimeType:'audio/webm'}:MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:{};
+  recorder=new MediaRecorder(new MediaStream(tracks),opts);recordedType=recorder.mimeType||'audio/webm';recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=onCaptureStop;recorder.start(250);waves.classList.add('listening');vadLoop();
+}
+function vadLoop(){
+  cancelAnimationFrame(raf);if(!active||!recorder||recorder.state!=='recording'||!analyser)return;const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);let sum=0;for(const v of data){const d=(v-128)/128;sum+=d*d}const rms=Math.sqrt(sum/data.length);const bars=waves.children;for(let i=0;i<bars.length;i++){const shape=.45+.55*Math.abs(Math.sin(i*.48+Date.now()/145));bars[i].style.height=(7+Math.min(43,rms*700*shape))+'px'}
+  const threshold=replyAudio&&!replyAudio.paused?0.05:0.014;if(rms>threshold){if(!heardSpeech){heardSpeech=true;if(replyAudio&&!replyAudio.paused){stopReply();setState('你已插话 · Jules 正在听',true)}}clearTimeout(silenceTimer);silenceTimer=setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop()},1050)}
+  if(!heardSpeech&&Date.now()-startedAt>25000){discardCapture=true;recorder.stop()}raf=requestAnimationFrame(vadLoop);
+}
+async function onCaptureStop(){
+  cancelAnimationFrame(raf);clearTimeout(silenceTimer);waves.classList.remove('listening');for(const bar of waves.children)bar.style.height='9px';const data=chunks,spoke=heardSpeech,discard=discardCapture,type=recordedType;recorder=null;chunks=[];heardSpeech=false;
+  if(!active)return;if(discard||!spoke||!data.length){setTimeout(beginCapture,180);return}await processAudio(new Blob(data,{type}));
+}
+async function processAudio(blob){
+  busy=true;setState('正在识别…',true);
+  try{const r=await fetch('/stt',{method:'POST',headers:{'Content-Type':blob.type||'audio/webm'},body:blob});const d=await r.json();if(!r.ok)throw new Error(d.error||'识别失败');const text=(d.text||'').trim();if(!text){busy=false;setState('没听清，请再说一次',true);beginCapture();return}await askJules(text)}catch(e){busy=false;setState('语音识别暂时中断');beginCapture()}
+}
+async function askJules(text){
+  if(!active){setState('请先打给 Jules');return}busy=true;addLine('老板',text);setState('Jules 正在想…',true);
+  try{const r=await fetch('/reply',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({id:callId,text})});const d=await r.json();if(!r.ok||!d.reply)throw new Error(d.error||'没有回复');addLine('Jules',d.reply);busy=false;setState('Jules 正在说',true);await speak(d.reply)}catch(e){busy=false;setState('通话暂时中断，请再说一次');addLine('Jules','刚才链路断了一下，请再说一次。');beginCapture()}
+}
+async function speak(text){
+  try{const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text})});if(!r.ok)throw new Error();const blob=await r.blob();replyUrl=URL.createObjectURL(blob);replyAudio=new Audio(replyUrl);replyAudio.muted=!speakerOn;replyAudio.onended=restartAfterReply;replyAudio.onerror=restartAfterReply;await replyAudio.play();beginCapture()}catch(e){setState('已显示回复，语音播放失败');beginCapture()}
+}
+function restartAfterReply(){stopReply();if(!active)return;setState('已接通 · Jules 正在听',true);if(recorder&&recorder.state==='recording'){discardCapture=true;recorder.stop()}else beginCapture()}
+function endCall(){active=false;busy=false;cancelAnimationFrame(raf);clearTimeout(silenceTimer);if(recorder&&recorder.state==='recording'){recorder.onstop=null;recorder.stop()}recorder=null;stopReply();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){ctx.close();ctx=null}waves.classList.remove('listening');callBtn.classList.remove('end');muteBtn.disabled=true;speakerBtn.disabled=true;muted=false;setState('通话已结束');navigator.sendBeacon('/end',new URLSearchParams({id:callId}));callId=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)}
+muteBtn.addEventListener('click',()=>{if(!active)return;muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);muteBtn.textContent=muted?'🔇':'🎙';if(muted&&recorder&&recorder.state==='recording'){recorder.onstop=null;recorder.stop();recorder=null}else if(!muted)beginCapture();setState(muted?'已静音':'已接通 · Jules 正在听',!muted)});
+speakerBtn.addEventListener('click',()=>{speakerOn=!speakerOn;speakerBtn.textContent=speakerOn?'🔊':'🔈';if(replyAudio)replyAudio.muted=!speakerOn});callBtn.addEventListener('click',startCall);
+typeForm.addEventListener('submit',async e=>{e.preventDefault();const text=typeInput.value.trim();if(!text)return;if(!active)await startCall();if(!active)return;typeInput.value='';if(recorder&&recorder.state==='recording'){discardCapture=true;recorder.stop()}await askJules(text)});
+window.addEventListener('beforeunload',()=>{if(active)endCall()});
+</script>
+</body>
+</html>
