@@ -3,13 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f16">
-<title>Jules 语音电话</title>
+<meta name="theme-color" content="#08110e">
+<title>Jules × 小林 · 双原生实时通话</title>
 <style>
-:root{color-scheme:dark;--line:#29473b;--green:#25d366}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0,#214839,#0a1813 45%,#050b08);color:#f7fbf8;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}.card{width:min(100%,480px);padding:34px 28px 28px;text-align:center;border:1px solid var(--line);border-radius:32px;background:#0d1b16ed;box-shadow:0 35px 100px #000b}.avatar{width:108px;height:108px;margin:auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#39df7c,#159049);font-size:47px;font-weight:850;box-shadow:0 0 0 9px #25d3661a,0 20px 55px #25d36638}h1{margin:20px 0 4px;font-size:31px}.model{color:#96b0a6;font-size:12px}.status{margin:24px 0 20px;padding:12px 14px;border:1px solid #2b493d;border-radius:14px;background:#08130f;color:#aec4bb;font-size:13px;line-height:1.55}.open{display:block;text-decoration:none;color:#062612;background:var(--green);padding:15px 18px;border-radius:16px;font-size:17px;font-weight:850;box-shadow:0 13px 34px #25d36638}.open:hover{filter:brightness(1.08)}.note{margin:16px 4px 0;color:#718a80;font-size:11px;line-height:1.5}.source{display:inline-block;margin-top:17px;color:#9bb5aa;font-size:12px}
+:root{color-scheme:dark;--bg:#07100d;--card:#12221c;--line:#294239;--ink:#f4faf6;--muted:#98aca4;--green:#25d366;--amber:#e8ad57}*{box-sizing:border-box}body{min-height:100vh;margin:0;padding:24px;background:radial-gradient(circle at 50% -10%,#245340 0,#0b1b15 34%,var(--bg) 72%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}.shell{width:min(100%,1040px);margin:auto}.top{display:flex;justify-content:space-between;gap:14px;color:#8da39a;font-size:12px}.brand{color:#dcf6e5;font-weight:850}.brand:before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--green);box-shadow:0 0 18px #25d366}header{padding:58px 0 30px;text-align:center}h1{margin:0;font-size:clamp(38px,7vw,70px);letter-spacing:-.05em}.lead{max-width:690px;margin:18px auto;color:#a8bbb3;line-height:1.7}.truth{display:inline-block;padding:8px 12px;border:1px solid #315346;border-radius:999px;background:#10251d;color:#9de4b7;font-size:12px;font-weight:750}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.room{min-height:405px;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#14271f,#0b1712);box-shadow:0 25px 80px #0007}.row{display:flex;justify-content:space-between;gap:12px}.room h2{margin:0;font-size:26px}.badge{height:max-content;padding:6px 9px;border-radius:999px;background:#153c2b;color:#91e5b0;font-size:10px;font-weight:850}.mix .badge{background:#44321d;color:#f3c887}.desc{min-height:78px;color:var(--muted);font-size:14px;line-height:1.65}.people{display:flex;justify-content:center;margin:22px 0}.person{display:grid;justify-items:center;gap:7px;margin:0 -4px;color:#91a59d;font-size:10px}.face{width:78px;height:78px;border:5px solid #0d1b16;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#36dd79,#148e48);font-size:27px;font-weight:900}.boss .face{background:linear-gradient(145deg,#7199ff,#365cb8)}.lin .face{background:linear-gradient(145deg,#e8b96b,#9a672c)}.action{width:100%;border:0;border-radius:16px;padding:15px;display:block;text-align:center;text-decoration:none;cursor:pointer;background:var(--green);color:#062712;font-size:16px;font-weight:900;box-shadow:0 13px 32px #25d3662b}.mix .action{background:var(--amber);color:#2b1a05;box-shadow:0 13px 32px #e8ad5729}.action:hover{filter:brightness(1.07)}.secondary{display:block;margin-top:12px;text-align:center;color:#90a69d;font-size:12px}.fine{margin-top:14px;padding:11px 12px;border:1px solid #283d35;border-radius:13px;background:#09140f;color:#7f938a;font-size:11px;line-height:1.55}.status{min-height:23px;margin:20px 0;text-align:center;color:#9adfb3;font-size:12px}.footer{text-align:center;color:#60766d;font-size:11px;line-height:1.6}@media(max-width:760px){body{padding:16px}.top{align-items:flex-start}.top span:last-child{text-align:right}header{padding:44px 4px 24px}.grid{grid-template-columns:1fr}.room{min-height:auto}.desc{min-height:auto}}
 </style>
 </head>
 <body>
-<main class="card"><div class="avatar">J</div><h1>Jules</h1><div class="model">当前桌面任务直连 · 非复制会话</div><div class="status">这是启动页。真正的 Jules、现有对话记忆和权限都保留在老板的 Mac 上；公开网页不保存登录信息或通话内容。</div><a class="open" href="http://localhost:8801/">☎ 在这台 Mac 呼叫 Jules</a><div class="note">请保持 ChatGPT 桌面版运行，并打开当前 Jules 任务。第一次通话需要允许浏览器使用麦克风。</div><a class="source" href="https://github.com/yousef0755/jules-live-call">查看 GitHub 项目</a></main>
+<main class="shell">
+  <div class="top"><span class="brand">JULES × 小林 LIVE</span><span>两条原生线路 · 不复制人格</span></div>
+  <header>
+    <h1>双原生实时通话</h1>
+    <p class="lead">Jules 使用 ChatGPT 桌面版当前任务的原生语音；小林使用会议室内的 Gemini Live。两边都是语音进、语音出并支持随时打断。</p>
+    <span class="truth">不经过网页听写，也不使用浏览器朗读</span>
+  </header>
+  <section class="grid" aria-label="会议入口">
+    <article class="room">
+      <div class="row"><h2>老板 × Jules</h2><span class="badge">全原生</span></div>
+      <p class="desc">打开正在使用的这一个 Jules 任务，在 ChatGPT 桌面版中启动原生语音。当前记忆、权限和对话全部保留。</p>
+      <div class="people" aria-hidden="true"><div class="person boss"><div class="face">老</div><span>老板</span></div><div class="person"><div class="face">J</div><span>Jules</span></div></div>
+      <a class="action" id="native" href="codex://threads/019ff9bc-49ed-7b50-a781-3af9ced21624">☎ 打开真 Jules 原生通话</a>
+      <div class="fine">ChatGPT 打开当前任务后，点击里面的原生语音按钮开始通话。</div>
+    </article>
+    <article class="room mix">
+      <div class="row"><h2>老板 × Jules × 小林</h2><span class="badge">双原生</span></div>
+      <p class="desc">一次打开小林的 Gemini Live 会议室和当前 Jules 原生语音任务。老板开口，两条线路同时听见；两边都能直接用声音回答并允许插话。</p>
+      <div class="people" aria-hidden="true"><div class="person boss"><div class="face">老</div><span>老板</span></div><div class="person"><div class="face">J</div><span>Jules · ChatGPT 原生</span></div><div class="person lin"><div class="face">林</div><span>小林 · Gemini Live</span></div></div>
+      <button class="action" id="three" type="button">☎ 打开双实时会议</button>
+      <a class="secondary" href="http://localhost:8790/?v=live">只打开小林实时会议室</a>
+      <div class="fine">当前是两条原生实时线路并行。老板能与双方实时通话；跨线路音频回环完成前，Jules 与小林不能直接听见彼此的原始声音。</div>
+    </article>
+  </section>
+  <div class="status" id="status" aria-live="polite"></div>
+  <footer class="footer">双实时会议会先打开小林的 Gemini Live，再打开当前 Jules 原生任务。本启动台不保存音频、通话内容或登录信息。</footer>
+</main>
+<script>
+const threadUrl='codex://threads/019ff9bc-49ed-7b50-a781-3af9ced21624';
+const statusEl=document.getElementById('status');
+document.getElementById('native').addEventListener('click',()=>{statusEl.textContent='正在打开当前 Jules 任务…'});
+document.getElementById('three').addEventListener('click',()=>{
+  const room=window.open('http://localhost:8790/?v=live','xiaolin-live-meeting');
+  statusEl.textContent=room?'小林实时会议室已打开；正在打开当前 Jules 原生任务…':'浏览器拦截了新窗口，请允许弹窗后重试。';
+  if(room)setTimeout(()=>{window.location.href=threadUrl},350);
+});
+</script>
 </body>
 </html>
