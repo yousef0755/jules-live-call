@@ -7,7 +7,11 @@
   <array><string>/usr/bin/python3</string><string>/Users/yusuf/Projects/jules-live-call/server.py</string></array>
   <key>WorkingDirectory</key><string>/Users/yusuf/Projects/jules-live-call</string>
   <key>EnvironmentVariables</key>
-  <dict><key>PYTHONUNBUFFERED</key><string>1</string><key>JULES_CALL_PORT</key><string>8801</string></dict>
+  <dict>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+    <key>JULES_CALL_PORT</key><string>8801</string>
+    <key>JULES_THREAD_ID</key><string>019ff9bc-49ed-7b50-a781-3af9ced21624</string>
+  </dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>5</integer>
