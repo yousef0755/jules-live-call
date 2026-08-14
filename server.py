@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlparse
 
 
 APP_DIR = Path(__file__).resolve().parent
-INDEX = APP_DIR / "index.html"
+INDEX = APP_DIR / "native-room.html"
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("JULES_CALL_PORT", "8801"))
 THREAD_ID = os.environ.get(

@@ -3,112 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071611">
-<title>与 Jules 通话</title>
+<meta name="theme-color" content="#08110e">
+<title>Jules × 小林 · 双原生实时通话</title>
 <style>
-:root{color-scheme:dark;--bg:#07100d;--panel:#0b1713;--card:#13231e;--line:#263c34;--ink:#f6fbf8;--muted:#93a79f;--green:#25d366;--green2:#19ae54;--danger:#ef5350;--blue:#2b6d85}
-*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:radial-gradient(circle at 50% -10%,#1f4a3a 0,#0b1d17 30%,var(--bg) 70%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;display:grid;place-items:center;padding:18px}
-button,input{font:inherit}.phone{position:relative;width:min(100%,510px);height:min(850px,calc(100vh - 36px));min-height:650px;overflow:hidden;border:1px solid #2b493d;border-radius:38px;background:linear-gradient(180deg,#0d2019 0,#09130f 60%);box-shadow:0 36px 120px #000c;display:flex;flex-direction:column}.phone:before{content:"";position:absolute;inset:-120px 20% auto;height:330px;border-radius:50%;background:#25d3661a;filter:blur(60px);pointer-events:none}
-.top{position:relative;padding:20px 22px 4px;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:#89a198}.secure{display:flex;align-items:center;gap:7px;color:#88dba8}.secure:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #25d366}
-.profile{position:relative;text-align:center;padding:9px 22px 12px}.avatar-shell{position:relative;width:126px;height:126px;margin:4px auto 16px;display:grid;place-items:center}.pulse{position:absolute;inset:0;border:1px solid #55e48952;border-radius:50%;opacity:0;transform:scale(.82)}.live .pulse{animation:pulse 2s ease-out infinite}.live .pulse:nth-child(2){animation-delay:.7s}.live .pulse:nth-child(3){animation-delay:1.4s}@keyframes pulse{0%{opacity:.75;transform:scale(.82)}100%{opacity:0;transform:scale(1.4)}}
-.avatar{position:relative;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#36dd79,#148e48);font-size:46px;font-weight:850;color:white;border:4px solid #16372a;box-shadow:0 18px 50px #0009,0 0 0 7px #25d36612}.profile h1{margin:0;font-size:31px;letter-spacing:-.02em}.identity{display:inline-flex;align-items:center;gap:7px;margin-top:7px;padding:5px 10px;border:1px solid #2c493d;border-radius:999px;background:#10231c;color:#9ae0b3;font-size:11px;font-weight:700}.identity:before{content:"✓";display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#25d366;color:#062612;font-size:10px}.state{margin-top:10px;min-height:22px;color:var(--muted);font-size:14px}.state.hot{color:#8ee9b0}.timer{height:18px;margin-top:2px;font-size:12px;font-variant-numeric:tabular-nums;color:#71877e}
-.meter{height:48px;margin:0 42px;display:flex;align-items:center;justify-content:center;gap:4px}.meter i{display:block;width:4px;height:7px;border-radius:99px;background:#345247;transition:height .08s,background .2s}.listening .meter i{background:#47d47b}.speaking .meter i{background:linear-gradient(#5cdf8b,#25d366)}
-.caption{margin:0 20px 9px;min-height:44px;padding:11px 14px;border:1px solid #203b31;border-radius:15px;background:#0a1712;color:#9bb1a8;font-size:13px;line-height:1.45}.caption strong{color:#dff7e8;font-weight:650}.caption:empty{display:none}
-.talk{flex:1;min-height:120px;overflow:auto;padding:2px 18px 8px;scrollbar-width:thin}.bubble{max-width:86%;margin:0 0 10px;padding:10px 13px 9px;border-radius:15px;font-size:14px;line-height:1.52;white-space:pre-wrap;overflow-wrap:anywhere}.mine{margin-left:auto;border-bottom-right-radius:4px;background:#195f4a}.theirs{margin-right:auto;border-bottom-left-radius:4px;background:#182822;border:1px solid #294238}.who{margin-bottom:3px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#91caaa}.mine .who{color:#b7ebd2}.typing:after{content:"▋";color:#52d980;animation:blink .8s step-end infinite}@keyframes blink{50%{opacity:0}}
-.typebar{display:flex;gap:8px;margin:0 18px 4px}.typebar input{flex:1;min-width:0;border:1px solid #294139;background:#0b1813;color:#eef9f2;border-radius:16px;padding:12px 14px;outline:none}.typebar input:focus{border-color:#3d765f}.typebar button{border:0;border-radius:15px;padding:0 16px;background:#245a47;color:#fff;font-weight:750;cursor:pointer}
-.controls{padding:14px 20px calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:25px}.control-wrap{display:grid;justify-items:center;gap:7px;color:#7f978d;font-size:10px}.round{width:58px;height:58px;border:1px solid #355047;border-radius:50%;display:grid;place-items:center;background:#1b2c26;color:white;font-size:22px;cursor:pointer;transition:transform .15s,background .15s,opacity .15s}.round:active{transform:scale(.94)}.round:disabled{opacity:.28;cursor:not-allowed}.round.off{background:#eff6f2;color:#153427}.call{width:76px;height:76px;border:0;background:var(--green);box-shadow:0 13px 36px #25d3664a;font-size:29px}.call.end{background:var(--danger);box-shadow:0 13px 36px #ef535044;transform:rotate(135deg)}.call.end:active{transform:rotate(135deg) scale(.94)}
-.foot{padding:0 22px 15px;text-align:center;color:#668078;font-size:10px;line-height:1.45}
-@media(max-width:540px){body{padding:0}.phone{width:100%;height:100vh;min-height:620px;border:0;border-radius:0}.profile{padding-top:5px}.avatar-shell{width:112px;height:112px}.avatar{width:98px;height:98px}.talk{min-height:100px}}
+:root{color-scheme:dark;--bg:#07100d;--card:#12221c;--line:#294239;--ink:#f4faf6;--muted:#98aca4;--green:#25d366;--amber:#e8ad57}*{box-sizing:border-box}body{min-height:100vh;margin:0;padding:24px;background:radial-gradient(circle at 50% -10%,#245340 0,#0b1b15 34%,var(--bg) 72%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}.shell{width:min(100%,1040px);margin:auto}.top{display:flex;justify-content:space-between;gap:14px;color:#8da39a;font-size:12px}.brand{color:#dcf6e5;font-weight:850}.brand:before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--green);box-shadow:0 0 18px #25d366}header{padding:58px 0 30px;text-align:center}h1{margin:0;font-size:clamp(38px,7vw,70px);letter-spacing:-.05em}.lead{max-width:690px;margin:18px auto;color:#a8bbb3;line-height:1.7}.truth{display:inline-block;padding:8px 12px;border:1px solid #315346;border-radius:999px;background:#10251d;color:#9de4b7;font-size:12px;font-weight:750}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.room{min-height:405px;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#14271f,#0b1712);box-shadow:0 25px 80px #0007}.row{display:flex;justify-content:space-between;gap:12px}.room h2{margin:0;font-size:26px}.badge{height:max-content;padding:6px 9px;border-radius:999px;background:#153c2b;color:#91e5b0;font-size:10px;font-weight:850}.mix .badge{background:#44321d;color:#f3c887}.desc{min-height:78px;color:var(--muted);font-size:14px;line-height:1.65}.people{display:flex;justify-content:center;margin:22px 0}.person{display:grid;justify-items:center;gap:7px;margin:0 -4px;color:#91a59d;font-size:10px}.face{width:78px;height:78px;border:5px solid #0d1b16;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#36dd79,#148e48);font-size:27px;font-weight:900}.boss .face{background:linear-gradient(145deg,#7199ff,#365cb8)}.lin .face{background:linear-gradient(145deg,#e8b96b,#9a672c)}.action{width:100%;border:0;border-radius:16px;padding:15px;display:block;text-align:center;text-decoration:none;cursor:pointer;background:var(--green);color:#062712;font-size:16px;font-weight:900;box-shadow:0 13px 32px #25d3662b}.mix .action{background:var(--amber);color:#2b1a05;box-shadow:0 13px 32px #e8ad5729}.action:hover{filter:brightness(1.07)}.secondary{display:block;margin-top:12px;text-align:center;color:#90a69d;font-size:12px}.fine{margin-top:14px;padding:11px 12px;border:1px solid #283d35;border-radius:13px;background:#09140f;color:#7f938a;font-size:11px;line-height:1.55}.status{min-height:23px;margin:20px 0;text-align:center;color:#9adfb3;font-size:12px}.footer{text-align:center;color:#60766d;font-size:11px;line-height:1.6}@media(max-width:760px){body{padding:16px}.top{align-items:flex-start}.top span:last-child{text-align:right}header{padding:44px 4px 24px}.grid{grid-template-columns:1fr}.room{min-height:auto}.desc{min-height:auto}}
 </style>
 </head>
 <body>
-<main class="phone" id="phone">
-  <div class="top"><span>JULES DIRECT CALL</span><span class="secure">当前任务直连</span></div>
-  <section class="profile">
-    <div class="avatar-shell"><span class="pulse"></span><span class="pulse"></span><span class="pulse"></span><div class="avatar">J</div></div>
-    <h1>Jules</h1>
-    <div class="identity">真正的当前任务 · 非复制会话</div>
-    <div class="state" id="state">等待接通</div>
-    <div class="timer" id="timer"></div>
+<main class="shell">
+  <div class="top"><span class="brand">JULES × 小林 LIVE</span><span>两条原生线路 · 不复制人格</span></div>
+  <header>
+    <h1>双原生实时通话</h1>
+    <p class="lead">Jules 使用 ChatGPT 桌面版当前任务的原生语音；小林使用会议室内的 Gemini Live。两边都是语音进、语音出并支持随时打断。</p>
+    <span class="truth">不经过网页听写，也不使用浏览器朗读</span>
+  </header>
+  <section class="grid" aria-label="会议入口">
+    <article class="room">
+      <div class="row"><h2>老板 × Jules</h2><span class="badge">全原生</span></div>
+      <p class="desc">打开正在使用的这一个 Jules 任务，在 ChatGPT 桌面版中启动原生语音。当前记忆、权限和对话全部保留。</p>
+      <div class="people" aria-hidden="true"><div class="person boss"><div class="face">老</div><span>老板</span></div><div class="person"><div class="face">J</div><span>Jules</span></div></div>
+      <a class="action" id="native" href="codex://threads/019ff9bc-49ed-7b50-a781-3af9ced21624">☎ 打开真 Jules 原生通话</a>
+      <div class="fine">ChatGPT 打开当前任务后，点击里面的原生语音按钮开始通话。</div>
+    </article>
+    <article class="room mix">
+      <div class="row"><h2>老板 × Jules × 小林</h2><span class="badge">双原生</span></div>
+      <p class="desc">一次打开小林的 Gemini Live 会议室和当前 Jules 原生语音任务。老板开口，两条线路同时听见；两边都能直接用声音回答并允许插话。</p>
+      <div class="people" aria-hidden="true"><div class="person boss"><div class="face">老</div><span>老板</span></div><div class="person"><div class="face">J</div><span>Jules · ChatGPT 原生</span></div><div class="person lin"><div class="face">林</div><span>小林 · Gemini Live</span></div></div>
+      <button class="action" id="three" type="button">☎ 打开双实时会议</button>
+      <a class="secondary" href="http://localhost:8790/?v=live">只打开小林实时会议室</a>
+      <div class="fine">当前是两条原生实时线路并行。老板能与双方实时通话；跨线路音频回环完成前，Jules 与小林不能直接听见彼此的原始声音。</div>
+    </article>
   </section>
-  <div class="meter" id="meter" aria-hidden="true"></div>
-  <div class="caption" id="caption"></div>
-  <section class="talk" id="talk" aria-live="polite"></section>
-  <form class="typebar" id="typeForm"><input id="typeInput" maxlength="4000" placeholder="也可以直接打字…" autocomplete="off"><button>发送</button></form>
-  <div class="controls">
-    <div class="control-wrap"><button class="round" id="mute" disabled aria-label="静音">🎙</button><span>静音</span></div>
-    <div class="control-wrap"><button class="round call" id="call" aria-label="呼叫 Jules">☎</button><span id="callLabel">呼叫</span></div>
-    <div class="control-wrap"><button class="round" id="speaker" disabled aria-label="扬声器">🔊</button><span>扬声器</span></div>
-  </div>
-  <div class="foot">接通后直接说话，停顿即发送。Jules 思考或说话时再次开口即可打断；回答会流式显示并逐句朗读。</div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <footer class="footer">双实时会议会先打开小林的 Gemini Live，再打开当前 Jules 原生任务。本启动台不保存音频、通话内容或登录信息。</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const phone=$('phone'),stateEl=$('state'),timerEl=$('timer'),meter=$('meter'),caption=$('caption'),talk=$('talk'),callBtn=$('call'),callLabel=$('callLabel'),muteBtn=$('mute'),speakerBtn=$('speaker'),typeForm=$('typeForm'),typeInput=$('typeInput');
-for(let i=0;i<29;i++)meter.appendChild(document.createElement('i'));
-
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-let active=false,muted=false,speakerOn=true,busy=false,recognition=null,recognizing=false,recognitionWanted=false,fallbackMode=!Recognition;
-let mediaStream=null,audioCtx=null,analyser=null,meterFrame=0,callStarted=0,timerTick=0,replyController=null,currentBubble=null;
-let voiceBuffer='',speakingCount=0,speechStarted=0,streamFinished=true,ignoreRecognitionUntil=0,bargeFrames=0,bargeLocked=false;
-let recorder=null,chunks=[],heardSpeech=false,silenceTimer=0,captureTimer=0,discardCapture=false,recordedType='audio/webm';
-
-function setState(text,hot=false){stateEl.textContent=text;stateEl.classList.toggle('hot',hot)}
-function formatTime(seconds){const m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-function updateTimer(){if(!active)return;timerEl.textContent=formatTime(Math.floor((Date.now()-callStarted)/1000))}
-function setCaption(label,text){caption.innerHTML='';if(!text)return;const strong=document.createElement('strong');strong.textContent=label+' ';caption.append(strong,document.createTextNode(text))}
-function addBubble(who,text='',streaming=false){const box=document.createElement('div');box.className='bubble '+(who==='老板'?'mine':'theirs')+(streaming?' typing':'');const tag=document.createElement('div');tag.className='who';tag.textContent=who;const body=document.createElement('div');body.className='body';body.textContent=text;box.append(tag,body);talk.appendChild(box);talk.scrollTop=talk.scrollHeight;return {box,body}}
-function appendBubble(target,text){target.body.textContent+=text;talk.scrollTop=talk.scrollHeight}
-function finishBubble(target){if(target)target.box.classList.remove('typing')}
-
-function chooseVoice(lang){const voices=speechSynthesis.getVoices();const wanted=lang==='zh'?["Tingting","Sinji","Meijia","Li-mu","zh-CN"]:["Daniel","Samantha","Alex","en-US"];
-  for(const hint of wanted){const voice=voices.find(v=>v.name.includes(hint)||v.lang===hint);if(voice)return voice}return voices.find(v=>v.lang.startsWith(lang))||null}
-function cleanForSpeech(text){return text.replace(/https?:\/\/\S+/g,'链接').replace(/[`*_#>\[\]|~]/g,' ').replace(/\s+/g,' ').trim()}
-function speakChunk(raw){const text=cleanForSpeech(raw);if(!text||!speakerOn||!active)return;const zh=/[\u3400-\u9fff]/.test(text),utterance=new SpeechSynthesisUtterance(text);utterance.lang=zh?'zh-CN':'en-US';utterance.rate=zh?1.08:1.02;utterance.pitch=.96;const voice=chooseVoice(zh?'zh':'en');if(voice)utterance.voice=voice;
-  utterance.onstart=()=>{speakingCount++;speechStarted=Date.now();stopRecognition();stopFallbackCapture(true);phone.classList.add('speaking');setState('Jules 正在说 · 你可以插话',true)};
-  utterance.onend=utterance.onerror=()=>{speakingCount=Math.max(0,speakingCount-1);if(!speakingCount){phone.classList.remove('speaking');if(streamFinished&&!busy)resumeListening()}};
-  speechSynthesis.speak(utterance)}
-function drainSpeech(final=false){let guard=0;while(voiceBuffer&&guard++<20){let cut=-1;for(let i=8;i<voiceBuffer.length;i++){if(/[。！？!?；;\n]/.test(voiceBuffer[i])){cut=i+1;break}}if(cut<0&&voiceBuffer.length>72)cut=72;if(cut<0&&!final)break;if(cut<0)cut=voiceBuffer.length;const part=voiceBuffer.slice(0,cut);voiceBuffer=voiceBuffer.slice(cut);speakChunk(part)}}
-function stopSpeech(){speechSynthesis.cancel();speakingCount=0;voiceBuffer='';phone.classList.remove('speaking')}
-
-function setupRecognition(){if(!Recognition||recognition)return;recognition=new Recognition();recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;recognition.lang='zh-CN';
-  recognition.onstart=()=>{recognizing=true;phone.classList.add('listening');if(!busy)setState('已接通 · Jules 正在听',true)};
-  recognition.onresult=e=>{let interim='',finalText='';for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript.trim();if(e.results[i].isFinal)finalText+=(finalText?' ':'')+text;else interim+=(interim?' ':'')+text}if(interim)setCaption('正在听：',interim);if(finalText&&Date.now()>=ignoreRecognitionUntil){setCaption('你说：',finalText);ignoreRecognitionUntil=Date.now()+650;handleUserText(finalText)}};
-  recognition.onerror=e=>{if(['aborted','no-speech'].includes(e.error))return;if(['not-allowed','service-not-allowed'].includes(e.error)){fallbackMode=true;recognitionWanted=false;setState('改用本机语音识别',true);startFallbackCapture()}};
-  recognition.onend=()=>{recognizing=false;phone.classList.remove('listening');if(active&&recognitionWanted&&!muted&&!speakingCount)setTimeout(startRecognition,180)}}
-function startRecognition(){if(!active||muted||speakingCount||fallbackMode||!Recognition)return;setupRecognition();recognitionWanted=true;if(recognizing)return;try{recognition.start()}catch(e){setTimeout(startRecognition,250)}}
-function stopRecognition(){recognitionWanted=false;if(recognition&&recognizing){try{recognition.stop()}catch(e){}}}
-
-function startFallbackCapture(){if(!fallbackMode||!active||muted||busy||speakingCount||recorder||!mediaStream)return;chunks=[];heardSpeech=false;discardCapture=false;const track=mediaStream.getAudioTracks()[0];if(!track||!track.enabled)return;const opts=MediaRecorder.isTypeSupported('audio/webm')?{mimeType:'audio/webm'}:MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:{};recorder=new MediaRecorder(new MediaStream([track]),opts);recordedType=recorder.mimeType||'audio/webm';recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=finishFallbackCapture;recorder.start(200);phone.classList.add('listening');setState('已接通 · 本机听写中',true);captureTimer=setTimeout(()=>stopFallbackCapture(!heardSpeech),25000)}
-function stopFallbackCapture(discard=false){if(!recorder||recorder.state!=='recording')return;discardCapture=discard;clearTimeout(captureTimer);clearTimeout(silenceTimer);recorder.stop()}
-async function finishFallbackCapture(){const parts=chunks,type=recordedType,discard=discardCapture||!heardSpeech;recorder=null;chunks=[];heardSpeech=false;phone.classList.remove('listening');if(!active)return;if(discard||!parts.length){setTimeout(startFallbackCapture,180);return}busy=true;setState('正在识别…',true);try{const response=await fetch('/stt',{method:'POST',headers:{'Content-Type':type},body:new Blob(parts,{type})});const data=await response.json();if(!response.ok||!data.text)throw new Error();await handleUserText(data.text.trim())}catch(e){busy=false;setState('没听清，请再说一次');startFallbackCapture()}}
-
-async function interruptCurrent(showState=false){const controller=replyController;replyController=null;if(controller)controller.abort();if(busy)fetch('/interrupt',{method:'POST'}).catch(()=>{});busy=false;streamFinished=true;finishBubble(currentBubble);currentBubble=null;stopSpeech();if(showState)setState('已打断 · 请继续说',true)}
-async function handleUserText(raw){const text=raw.trim();if(!text||!active)return;if(busy||speakingCount)await interruptCurrent(true);setCaption('', '');await askJules(text)}
-
-async function askJules(text){if(!active)return;addBubble('老板',text);currentBubble=addBubble('Jules','',true);busy=true;streamFinished=false;voiceBuffer='';setState('Jules 正在想…',true);const controller=new AbortController();replyController=controller;
-  try{const response=await fetch('/reply/stream',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text}),signal:controller.signal});if(!response.ok||!response.body)throw new Error('通话链路没有响应');const reader=response.body.getReader(),decoder=new TextDecoder();let pending='',failed='';
-    while(true){const {value,done}=await reader.read();if(done)break;pending+=decoder.decode(value,{stream:true});const lines=pending.split('\n');pending=lines.pop();for(const line of lines){if(!line.trim())continue;const event=JSON.parse(line);if(event.type==='delta'&&event.text){appendBubble(currentBubble,event.text);voiceBuffer+=event.text;drainSpeech(false)}else if(event.type==='error'){failed=event.message||'Jules 暂时无法接通'}else if(event.type==='done'&&event.status==='failed'){failed=event.error||'Jules 回复失败'}}}
-    if(failed)throw new Error(failed);finishBubble(currentBubble);streamFinished=true;busy=false;drainSpeech(true);if(!speakingCount)resumeListening();
-  }catch(error){if(error.name!=='AbortError'){finishBubble(currentBubble);if(currentBubble&&!currentBubble.body.textContent)currentBubble.body.textContent='刚才通话链路中断了，请再说一次。';busy=false;streamFinished=true;setState('通话暂时中断');resumeListening()}}
-  finally{if(replyController===controller)replyController=null}}
-
-function resumeListening(){if(!active||muted)return;setState('已接通 · Jules 正在听',true);if(fallbackMode)startFallbackCapture();else startRecognition()}
-function meterLoop(){cancelAnimationFrame(meterFrame);if(!active||!analyser)return;const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);let sum=0;for(const value of data){const n=(value-128)/128;sum+=n*n}const rms=Math.sqrt(sum/data.length);for(let i=0;i<meter.children.length;i++){const shape=.38+.62*Math.abs(Math.sin(i*.44+Date.now()/155));meter.children[i].style.height=(6+Math.min(35,rms*620*shape))+'px'}
-  if(fallbackMode&&recorder&&recorder.state==='recording'){if(rms>.016){heardSpeech=true;clearTimeout(silenceTimer);silenceTimer=setTimeout(()=>stopFallbackCapture(false),900)}}
-  if(speakingCount&&Date.now()-speechStarted>700&&rms>.085)bargeFrames++;else bargeFrames=Math.max(0,bargeFrames-1);if(bargeFrames>8&&!bargeLocked){bargeLocked=true;bargeFrames=0;interruptCurrent(true).finally(()=>{setTimeout(()=>{bargeLocked=false;resumeListening()},180)})}meterFrame=requestAnimationFrame(meterLoop)}
-
-async function startCall(){if(active){endCall();return}setState('正在连接当前 Jules…');try{const health=await fetch('/health',{cache:'no-store'}),data=await health.json();if(!health.ok||!data.ok)throw new Error(data.error||'当前 Jules 任务未打开')}catch(e){setState(e.message||'Jules 服务未就绪');return}setState('正在连接麦克风…');try{mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}catch(e){setState('请允许浏览器使用麦克风');return}
-  active=true;muted=false;speakerOn=true;callStarted=Date.now();timerEl.textContent='00:00';timerTick=setInterval(updateTimer,1000);callBtn.classList.add('end');callBtn.setAttribute('aria-label','挂断');callLabel.textContent='挂断';muteBtn.disabled=false;speakerBtn.disabled=false;phone.classList.add('live');audioCtx=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();const source=audioCtx.createMediaStreamSource(mediaStream);analyser=audioCtx.createAnalyser();analyser.fftSize=512;source.connect(analyser);meterLoop();resumeListening()}
-async function endCall(){if(!active)return;active=false;clearInterval(timerTick);timerEl.textContent='';await interruptCurrent(false);stopRecognition();stopFallbackCapture(true);cancelAnimationFrame(meterFrame);clearTimeout(silenceTimer);clearTimeout(captureTimer);if(mediaStream){mediaStream.getTracks().forEach(track=>track.stop());mediaStream=null}if(audioCtx){audioCtx.close();audioCtx=null}analyser=null;phone.classList.remove('live','listening','speaking');for(const bar of meter.children)bar.style.height='7px';callBtn.classList.remove('end');callBtn.setAttribute('aria-label','呼叫 Jules');callLabel.textContent='呼叫';muteBtn.disabled=true;speakerBtn.disabled=true;setCaption('', '');setState('通话已结束')}
-
-callBtn.addEventListener('click',()=>active?endCall():startCall());
-muteBtn.addEventListener('click',()=>{if(!active)return;muted=!muted;mediaStream.getAudioTracks().forEach(track=>track.enabled=!muted);muteBtn.classList.toggle('off',muted);muteBtn.textContent=muted?'🔇':'🎙';if(muted){stopRecognition();stopFallbackCapture(true);setState('你已静音')}else resumeListening()});
-speakerBtn.addEventListener('click',()=>{speakerOn=!speakerOn;speakerBtn.classList.toggle('off',!speakerOn);speakerBtn.textContent=speakerOn?'🔊':'🔈';if(!speakerOn)stopSpeech();if(active&&!busy)resumeListening()});
-typeForm.addEventListener('submit',async event=>{event.preventDefault();const text=typeInput.value.trim();if(!text)return;if(!active)await startCall();if(!active)return;typeInput.value='';await handleUserText(text)});
-window.addEventListener('beforeunload',()=>{if(replyController)fetch('/interrupt',{method:'POST',keepalive:true});if(mediaStream)mediaStream.getTracks().forEach(track=>track.stop())});
-speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-fetch('/health',{cache:'no-store'}).then(async response=>({response,data:await response.json()})).then(({response,data})=>{if(response.ok&&data.ok)setState('可以呼叫当前 Jules',true);else setState(data.error||'Jules 服务未就绪')}).catch(()=>setState('Jules 服务未启动'));
+const threadUrl='codex://threads/019ff9bc-49ed-7b50-a781-3af9ced21624';
+const statusEl=document.getElementById('status');
+document.getElementById('native').addEventListener('click',()=>{statusEl.textContent='正在打开当前 Jules 任务…'});
+document.getElementById('three').addEventListener('click',()=>{
+  const room=window.open('http://localhost:8790/?v=live','xiaolin-live-meeting');
+  statusEl.textContent=room?'小林实时会议室已打开；正在打开当前 Jules 原生任务…':'浏览器拦截了新窗口，请允许弹窗后重试。';
+  if(room)setTimeout(()=>{window.location.href=threadUrl},350);
+});
 </script>
 </body>
 </html>
